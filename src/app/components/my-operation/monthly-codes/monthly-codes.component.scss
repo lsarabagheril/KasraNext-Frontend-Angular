@@ -1,0 +1,61 @@
+.monthly-code-card {
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-light, 0 2px 15px 0 rgba(0,0,0,0.08)) !important;
+  min-height: 270px;
+  max-height: 270px;
+  overflow-y: auto;
+  background: #fff;
+
+  ::ng-deep .ant-card-body { padding: 0 !important; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 28px 16px;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 2;
+    border-bottom: 1px solid #f0f0f0;
+
+    .header-icon {
+      font-size: 28px;
+      color: var(--color-primary, #1677ff);
+    }
+    .icon-header-content {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+      color: #262626;
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 4px 20px 12px;
+  }
+
+  .code-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f5f5f5;
+    padding: 9px 0;
+
+    &:last-child { border-bottom: none; }
+
+    .code-label {
+      font-size: 13px;
+      color: var(--color-description, #8c8c8c);
+      white-space: nowrap;
+    }
+    .code-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #262626;
+      white-space: nowrap;
+    }
+  }
+}

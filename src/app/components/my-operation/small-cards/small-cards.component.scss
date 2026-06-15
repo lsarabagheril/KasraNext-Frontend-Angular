@@ -1,0 +1,45 @@
+.small-card {
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-light, 0 2px 15px 0 rgba(0,0,0,0.08)) !important;
+  width: 100%;
+  height: 100px;
+  background: #fff;
+
+  ::ng-deep .ant-card-body {
+    padding: 0 !important;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .small-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+
+    &.clickable { cursor: pointer; }
+
+    .small-card-title {
+      font-size: 0.75rem;       /* h7 = 12px */
+      font-weight: 500;
+      color: var(--color-description, #8c8c8c);
+      margin: 0;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .small-card-value {
+      font-size: 1.25rem;       /* h4 = 20px */
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      line-height: 1;
+    }
+  }
+}

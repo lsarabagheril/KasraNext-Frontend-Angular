@@ -1,0 +1,22 @@
+<div nz-row [nzGutter]="[16, 16]">
+  @for (item of items; track item.codeNameEn) {
+    <div nz-col [nzXs]="12" [nzSm]="12" [nzMd]="8" [nzLg]="4" [nzXl]="4">
+      <nz-card class="small-card" [nzBordered]="false">
+        @if (loading) {
+          <nz-spin nzSimple />
+        } @else {
+          <div
+            class="small-card-body"
+            [class.clickable]="getDrawerTab(item)"
+            (click)="onCardClick(item)"
+          >
+            <p class="small-card-title">{{ item.codeNameEn }}</p>
+            <p class="small-card-value" [style.color]="item.hasCredit ? '#FF4D4F' : 'inherit'">
+              {{ item.value }}
+            </p>
+          </div>
+        }
+      </nz-card>
+    </div>
+  }
+</div>

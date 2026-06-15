@@ -1,0 +1,29 @@
+<nz-card class="medium-card" [nzBordered]="false">
+  @if (loading) {
+    <nz-spin nzSimple style="min-height:250px;display:flex;align-items:center;justify-content:center" />
+  } @else {
+    <div class="medium-card-header">
+      <span nz-icon nzType="check-square" nzTheme="outline" class="header-icon"></span>
+      <p class="icon-header-content">Permissions Status</p>
+    </div>
+
+    <div class="medium-card-body">
+      <div nz-row [nzGutter]="[12, 12]" style="width:100%">
+        @for (credit of credits; track credit.code) {
+          <div nz-col [nzXs]="12">
+            <nz-card
+              class="permission-badge"
+              [nzBordered]="false"
+              [ngStyle]="{ 'background-color': colors(credit.code).bg, 'border-radius': '12px' }"
+            >
+              <p class="badge-label">{{ credit.codeNameEn }}</p>
+              <p class="badge-value" [ngStyle]="{ color: colors(credit.code).text }">
+                {{ credit.value }}
+              </p>
+            </nz-card>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</nz-card>

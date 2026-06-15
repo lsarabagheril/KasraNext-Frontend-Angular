@@ -1,0 +1,107 @@
+<div class="page-body-operation">
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <div class="header-row">
+    <div nz-row [nzGutter]="[16, 12]" class="w-full" nzAlign="middle">
+
+      <!-- Person info -->
+      <div nz-col [nzXs]="24" [nzXl]="8" class="person-info">
+        <strong>{{ personInfo.fName }} {{ personInfo.lName }}</strong>
+        <span class="person-role">, {{ personInfo.roleTitle }}</span>
+      </div>
+
+      <!-- Controls -->
+      <div nz-col [nzXs]="24" [nzXl]="16">
+        <div nz-row [nzGutter]="[8, 8]" nzAlign="middle" nzJustify="end">
+
+<div nz-col [nzFlex]="'auto'" style="max-width: 220px">
+            <nz-select
+              [(ngModel)]="selectedPerson"
+              nzPlaceHolder="Select Personnel"
+              [nzAllowClear]="true"
+              nzShowSearch
+            >
+              @for (opt of personOptions; track opt.value) {
+                <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+              }
+            </nz-select>
+          </div>
+
+          <div nz-col [nzFlex]="'auto'" style="max-width: 200px">
+            <nz-select
+              [(ngModel)]="selectedPeriod"
+              nzPlaceHolder="Select Period"
+              [nzAllowClear]="true"
+            >
+              @for (opt of periodOptions; track opt.value) {
+                <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+              }
+            </nz-select>
+          </div>
+
+          <div nz-col>
+            <button nz-button nzType="primary" (click)="permissionModalVisible = true">
+              <span nz-icon nzType="plus"></span>
+              Request Permission
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Small summary cards ─────────────────────────────────────── -->
+  <div class="section">
+    <app-small-cards [items]="smallCards" (cardClicked)="onCardClicked($event)" />
+  </div>
+
+  <!-- ── 3 medium cards ──────────────────────────────────────────── -->
+  <div nz-row [nzGutter]="[24, 24]" class="section">
+    <div nz-col [nzXs]="24" [nzMd]="12" [nzXl]="8">
+      <app-permissions-status [credits]="permissionsCredits" />
+    </div>
+    <div nz-col [nzXs]="24" [nzMd]="12" [nzXl]="8">
+      <app-monthly-codes [items]="monthlyCodes" />
+    </div>
+    <div nz-col [nzXs]="24" [nzMd]="24" [nzXl]="8">
+      <app-cardex-status [cardex]="cardex" />
+    </div>
+  </div>
+
+  <!-- ── Daily operation ─────────────────────────────────────────── -->
+  <div class="section">
+    <nz-card [nzBordered]="false" class="daily-card">
+      <div class="daily-card-header">
+        <div class="daily-card-title">
+          <span nz-icon nzType="check-circle" nzTheme="outline" class="daily-icon"></span>
+          <span class="daily-title-text">Daily Operation</span>
+        </div>
+        <label nz-checkbox [(ngModel)]="requirePermission" (ngModelChange)="onRequirePermissionChange($event)" style="white-space:nowrap">
+          Days requiring permission
+        </label>
+      </div>
+      <app-daily-operation-package
+        [items]="filteredDailyOps"
+        [totalCount]="filteredDailyOps.length"
+        [loading]="refreshing"
+      />
+    </nz-card>
+  </div>
+
+</div>
+
+<!-- ── Request Permission modal (button — 4 tabs) ─────────────────── -->
+<app-request-permission-modal
+  [visible]="permissionModalVisible"
+  [applicantName]="personInfo.fName + ' ' + personInfo.lName"
+  (closed)="onPermissionModalClosed()"
+/>
+
+<!-- ── Link Permission modal (card click — one form) ──────────────── -->
+<app-link-permission-modal
+  [visible]="linkModalVisible"
+  [type]="linkModalType"
+  [applicantName]="personInfo.fName + ' ' + personInfo.lName"
+  (closed)="onLinkModalClosed()"
+/>

@@ -1,0 +1,35 @@
+<!-- Plain div shell — avoids ng-zorro .ant-layout CSS conflicts -->
+<div class="app-shell">
+
+  <!-- DESKTOP sidebar -->
+  @if (!isMobile) {
+    <aside class="sider-wrapper">
+      <div class="sider-logo">
+        <span class="logo-text">Kasra</span>
+      </div>
+      <app-sidebar />
+    </aside>
+  }
+
+  <!-- MOBILE drawer -->
+  @if (isMobile) {
+    <nz-drawer
+      [nzVisible]="(isDrawerOpen$ | async) ?? false"
+      [nzWidth]="300"
+      [nzClosable]="false"
+      nzPlacement="left"
+      [nzBodyStyle]="{ padding: '16px 0', overflow: 'hidden' }"
+      (nzOnClose)="closeDrawer()"
+    >
+      <ng-container *nzDrawerContent>
+        <app-sidebar />
+      </ng-container>
+    </nz-drawer>
+  }
+
+  <!-- Page content — router-outlet = React's <Outlet /> -->
+  <main class="content-wrapper">
+    <router-outlet />
+  </main>
+
+</div>

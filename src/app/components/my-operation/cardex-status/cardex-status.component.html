@@ -1,0 +1,36 @@
+<nz-card class="cardex-card" [nzBordered]="false">
+  <div class="card-header">
+    <span nz-icon nzType="clock-circle" nzTheme="outline" class="header-icon"></span>
+    <p class="icon-header-content">Cardex Status</p>
+  </div>
+
+  @if (loading) {
+    <nz-spin nzSimple />
+  } @else {
+    <div nz-row [nzGutter]="[16, 16]" class="card-body">
+      <!-- Left: labels -->
+      <div nz-col [nzXs]="12">
+        <div class="detail-row">
+          <span class="label">First Cardex Course</span>
+          <span class="value">{{ cardex.start }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Deducted</span>
+          <span class="value">{{ cardex.reduce }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Added</span>
+          <span class="value">{{ cardex.added }}</span>
+        </div>
+      </div>
+
+      <!-- Right: balance circle -->
+      <div nz-col [nzXs]="12" class="balance-col">
+        <div class="balance-circle">
+          <span class="balance-label">Cardex Balance</span>
+          <span class="balance-value">{{ cardex.result }}</span>
+        </div>
+      </div>
+    </div>
+  }
+</nz-card>

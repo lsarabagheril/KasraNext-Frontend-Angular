@@ -1,0 +1,19 @@
+<div class="menu-list-wrapper">
+  <div class="menu-list-items px-5">
+    @for (item of menuList; track item.key) {
+      <div
+        class="menu-list-item-wrapper"
+        [class.selected]="isActive(item.link)"
+        (click)="onItemClick(item)"
+        nz-tooltip
+        [nzTooltipTitle]="item.label"
+        nzTooltipPlacement="right"
+      >
+        <div class="title-wrapper">
+          <span nz-icon [nzType]="item.icon" class="menu-icon"></span>
+          <span class="title">{{ item.label }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="package-wrap">
+  <div nz-row [nzGutter]="[20, 16]">
+
+    <!-- ── Daily operation table ─────────────────────────────────────── -->
+    <div nz-col [nzXs]="24" [nzXl]="16" class="table-col">
+      <app-daily-operation-table
+        [items]="items"
+        [loading]="loading"
+        [totalCount]="totalCount"
+        [pageSize]="pageSize"
+        (rowSelected)="onRowSelected($event)"
+      />
+    </div>
+
+    <!-- ── Daily codes card — desktop only ─────────────────────────── -->
+    @if (!isMobile) {
+      <div nz-col [nzXl]="8" class="codes-col">
+        @if (selectedRow) {
+          <app-daily-codes [selectedRow]="selectedRow" />
+        }
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- ── Mobile drawer — bottom sheet on row click ───────────────────── -->
+<nz-drawer
+  [nzVisible]="drawerVisible"
+  [nzTitle]="selectedRow ? 'Daily Codes | ' + selectedRow.datestr : 'Daily Codes'"
+  nzPlacement="bottom"
+  [nzHeight]="'72vh'"
+  (nzOnClose)="closeDrawer()"
+>
+  <ng-container *nzDrawerContent>
+    @if (selectedRow) {
+      <app-daily-codes [selectedRow]="selectedRow" />
+    }
+  </ng-container>
+</nz-drawer>

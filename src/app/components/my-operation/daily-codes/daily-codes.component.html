@@ -1,0 +1,25 @@
+@if (selectedRow) {
+  <div class="daily-codes-card">
+
+    <div class="daily-codes-header">
+      <span nz-icon nzType="calendar" nzTheme="outline" class="header-icon"></span>
+      <span class="header-text">Daily Codes</span>
+      <span class="header-sep">|</span>
+      <span class="header-date">{{ selectedRow.datestr }}</span>
+    </div>
+
+    <div class="daily-codes-body">
+      @for (item of codeItems; track item.label) {
+        <div class="daily-code-row">
+          <span class="code-label">{{ item.label }}</span>
+          <span
+            class="code-value"
+            [class.positive]="item.type === 'positive'"
+            [class.warning]="item.type === 'warning'"
+          >{{ item.value }}</span>
+        </div>
+      }
+    </div>
+
+  </div>
+}

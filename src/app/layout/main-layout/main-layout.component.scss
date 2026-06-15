@@ -1,0 +1,66 @@
+/* ── Host: app-main-layout must fill app-root ───────────────────── */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Shell: fills the full viewport, sidebar left + content right ── */
+.app-shell {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;        /* inherits from :host which is 100% of app-root (= 100vh) */
+  overflow: hidden;
+  background: var(--bg-container, #f5f5f5);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+.sider-wrapper {
+  width: 309px;
+  flex-shrink: 0;
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sider-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1677ff;
+    letter-spacing: 1px;
+  }
+}
+
+/* ── Content: takes remaining width, pages scroll inside it ──────── */
+.content-wrapper {
+  flex: 1;
+  min-width: 0;          /* prevent flex blowout */
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-container, #f5f5f5);
+  border-radius: 12px 0 0 12px;
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.06);
+
+  /* Every routed page component that router-outlet injects */
+  ::ng-deep > *:not(router-outlet) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}

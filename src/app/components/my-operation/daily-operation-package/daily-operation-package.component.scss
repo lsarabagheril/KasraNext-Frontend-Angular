@@ -1,0 +1,18 @@
+.package-wrap {
+  padding: 16px 20px 20px;
+}
+
+.table-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.codes-col {
+  display: flex;
+  flex-direction: column;
+
+  app-daily-codes {
+    flex: 1;
+  }
+}

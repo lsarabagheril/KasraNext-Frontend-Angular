@@ -1,0 +1,18 @@
+<nz-card class="monthly-code-card" [nzBordered]="false">
+  @if (loading) {
+    <nz-spin nzSimple />
+  } @else {
+    <div class="card-header">
+      <span nz-icon nzType="code" nzTheme="outline" class="header-icon"></span>
+      <p class="icon-header-content">Monthly Codes</p>
+    </div>
+    <div class="card-body">
+      @for (item of items; track item.codeNameEn) {
+        <div class="code-row">
+          <span class="code-label">{{ item.codeNameEn }}</span>
+          <span class="code-value">{{ item.value }}</span>
+        </div>
+      }
+    </div>
+  }
+</nz-card>

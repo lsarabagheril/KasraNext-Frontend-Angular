@@ -1,0 +1,270 @@
+<nz-modal
+  [nzVisible]="visible"
+  nzTitle="Request Permission"
+  [nzWidth]="modalWidth"
+  [nzCentered]="true"
+  [nzFooter]="footerTpl"
+  (nzOnCancel)="close()"
+>
+  <ng-container *nzModalContent>
+
+    <nz-tabs [(nzSelectedIndex)]="currentTabIndex">
+
+      <!-- ── Tab 1: Attendance Request ─────────────────────────────── -->
+      <nz-tab nzTitle="Attendance Request">
+        <form nz-form [formGroup]="attendanceForm" [nzLayout]="'vertical'" class="perm-form">
+
+          <nz-form-item>
+            <nz-form-label>Applicant Name</nz-form-label>
+            <nz-form-control>
+              <input nz-input [value]="applicantName" disabled />
+            </nz-form-control>
+          </nz-form-item>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Date</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a date">
+                  <nz-date-picker formControlName="date" nzPlaceHolder="Select date" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Time</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a time">
+                  <nz-time-picker formControlName="hour" nzFormat="HH:mm" nzPlaceHolder="00:00" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label>Type</nz-form-label>
+                <nz-form-control>
+                  <nz-select formControlName="typeOfOperation" nzPlaceHolder="Select type" style="width:100%">
+                    @for (opt of goingKindOptions; track opt.value) {
+                      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                    }
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label>Attendance Type</nz-form-label>
+                <nz-form-control>
+                  <nz-select formControlName="attendanceType" nzPlaceHolder="Select attendance type" style="width:100%">
+                    @for (opt of attendanceTypeOptions; track opt.value) {
+                      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                    }
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label>Description</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="description" [nzAutosize]="{ minRows: 2, maxRows: 4 }" placeholder="Optional notes..."></textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+        </form>
+      </nz-tab>
+
+      <!-- ── Tab 2: Excess Attendance ──────────────────────────────── -->
+      <nz-tab nzTitle="Excess Attendance">
+        <form nz-form [formGroup]="excessForm" [nzLayout]="'vertical'" class="perm-form">
+
+          <nz-form-item>
+            <nz-form-label>Applicant Name</nz-form-label>
+            <nz-form-control>
+              <input nz-input [value]="applicantName" disabled />
+            </nz-form-control>
+          </nz-form-item>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Date</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a date">
+                  <nz-date-picker formControlName="date" nzPlaceHolder="Select date" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Permission Type</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a permission type">
+                  <nz-select formControlName="permissionType" nzPlaceHolder="Select type" style="width:100%">
+                    @for (opt of permissionOptions; track opt.value) {
+                      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                    }
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>From Time</nz-form-label>
+                <nz-form-control nzErrorTip="Please select start time">
+                  <nz-time-picker formControlName="fromHour" nzFormat="HH:mm" nzPlaceHolder="00:00" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>To Time</nz-form-label>
+                <nz-form-control nzErrorTip="Please select end time">
+                  <nz-time-picker formControlName="toHour" nzFormat="HH:mm" nzPlaceHolder="00:00" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label>Description</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="description" [nzAutosize]="{ minRows: 2, maxRows: 4 }" placeholder="Optional notes..."></textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+        </form>
+      </nz-tab>
+
+      <!-- ── Tab 3: Hourly Work Deduction ──────────────────────────── -->
+      <nz-tab nzTitle="Hourly Deduction">
+        <form nz-form [formGroup]="hourlyForm" [nzLayout]="'vertical'" class="perm-form">
+
+          <nz-form-item>
+            <nz-form-label>Applicant Name</nz-form-label>
+            <nz-form-control>
+              <input nz-input [value]="applicantName" disabled />
+            </nz-form-control>
+          </nz-form-item>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Date</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a date">
+                  <nz-date-picker formControlName="date" nzPlaceHolder="Select date" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>Deduction Type</nz-form-label>
+                <nz-form-control nzErrorTip="Please select a type">
+                  <nz-select formControlName="permissionType" nzPlaceHolder="Select type" style="width:100%">
+                    @for (opt of hourlyDeductionOptions; track opt.value) {
+                      <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                    }
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>From Time</nz-form-label>
+                <nz-form-control nzErrorTip="Please select start time">
+                  <nz-time-picker formControlName="fromHour" nzFormat="HH:mm" nzPlaceHolder="00:00" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>To Time</nz-form-label>
+                <nz-form-control nzErrorTip="Please select end time">
+                  <nz-time-picker formControlName="toHour" nzFormat="HH:mm" nzPlaceHolder="00:00" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label>Description</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="description" [nzAutosize]="{ minRows: 2, maxRows: 4 }" placeholder="Optional notes..."></textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+        </form>
+      </nz-tab>
+
+      <!-- ── Tab 4: Daily Work Deduction ───────────────────────────── -->
+      <nz-tab nzTitle="Daily Deduction">
+        <form nz-form [formGroup]="dailyForm" [nzLayout]="'vertical'" class="perm-form">
+
+          <nz-form-item>
+            <nz-form-label>Applicant Name</nz-form-label>
+            <nz-form-control>
+              <input nz-input [value]="applicantName" disabled />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label nzRequired>Deduction Type</nz-form-label>
+            <nz-form-control nzErrorTip="Please select a type">
+              <nz-select formControlName="permissionType" nzPlaceHolder="Select type" style="width:100%">
+                @for (opt of dailyDeductionOptions; track opt.value) {
+                  <nz-option [nzValue]="opt.value" [nzLabel]="opt.label" />
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+          <div nz-row [nzGutter]="16">
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>From Date</nz-form-label>
+                <nz-form-control nzErrorTip="Please select start date">
+                  <nz-date-picker formControlName="fromDate" nzPlaceHolder="Select start date" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div nz-col [nzXs]="24" [nzMd]="12">
+              <nz-form-item>
+                <nz-form-label nzRequired>To Date</nz-form-label>
+                <nz-form-control nzErrorTip="Please select end date">
+                  <nz-date-picker formControlName="toDate" nzPlaceHolder="Select end date" style="width:100%" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <nz-form-item>
+            <nz-form-label>Description</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="description" [nzAutosize]="{ minRows: 2, maxRows: 4 }" placeholder="Optional notes..."></textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+        </form>
+      </nz-tab>
+
+    </nz-tabs>
+
+  </ng-container>
+</nz-modal>
+
+<ng-template #footerTpl>
+  <div class="modal-footer">
+    <button nz-button (click)="close()">Cancel</button>
+    <button nz-button nzType="primary" (click)="submit()">
+      <span nz-icon nzType="save"></span>
+      Save
+    </button>
+  </div>
+</ng-template>

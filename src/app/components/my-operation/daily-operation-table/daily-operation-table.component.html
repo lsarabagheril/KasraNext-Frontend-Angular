@@ -1,0 +1,48 @@
+<nz-table
+  #table
+  [nzData]="items"
+  [nzLoading]="loading"
+  [nzTotal]="totalCount"
+  [nzPageSize]="pageSize"
+  [nzFrontPagination]="false"
+  [nzShowPagination]="totalCount > pageSize"
+  nzSize="small"
+  class="daily-table"
+  [nzScroll]="{ x: '800px' }"
+>
+  <thead>
+    <tr>
+      <th nzWidth="120px">Date</th>
+      <th nzWidth="180px">Traffic</th>
+      <th nzWidth="120px">Required Hours</th>
+      <th nzWidth="130px">Total Attendance</th>
+      <th nzWidth="130px">Missing Punch</th>
+      <th nzWidth="120px">Overtime</th>
+      <th nzWidth="140px">Short Attendance</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of table.data; track row.id) {
+      <tr
+        [class.selected-row]="selectedRowId === row.id"
+        (click)="onRowClick(row)"
+      >
+        <td>{{ row.datestr }}</td>
+        <td>
+          <span class="traffic-cell">{{ row.inOutComplete }}</span>
+        </td>
+        <td>{{ row.workingHours }}</td>
+        <td>{{ row.present }}</td>
+        <td [style.color]="isIncomplete(row.incompleteAtt) ? '#FF4D4F' : 'inherit'">
+          {{ row.incompleteAtt }}
+        </td>
+        <td [style.color]="row.overFlag === '1' ? '#FF4D4F' : 'inherit'">
+          {{ row.overtime }}
+        </td>
+        <td [style.color]="row.shortageflag === '1' ? '#FF4D4F' : 'inherit'">
+          {{ row.shortage }}
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>
